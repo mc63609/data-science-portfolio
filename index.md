@@ -1,5 +1,7 @@
 ---
+layout: default
 title: Chen Junyang — Data Science Portfolio
+description: Data science portfolio of Chen Junyang — a Rio 2016 Olympic body-size analysis, its findings, and links to the reproducible repository.
 ---
 
 <div class="wrap">
