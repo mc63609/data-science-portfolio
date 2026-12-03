@@ -124,6 +124,36 @@ description: Data science portfolio of Chen Junyang — a Rio 2016 Olympic body-
     </div>
   </section>
 
+  <section class="coursework">
+    <h2>Coursework repositories</h2>
+    <p>
+      Two graded assignments from the same course, each published with its data, notebook and a
+      README that states the question, the method and the caveats.
+    </p>
+    <div class="cards">
+      <a class="card" href="https://github.com/mc63609/cisc7204-assignment-01">
+        <p class="eyebrow">Assignment 01 · individual</p>
+        <h3>Air pollution and influenza hospitalisation in Hong Kong</h3>
+        <p>
+          A monthly time-series proposal with a working pilot: official CHP admission rates and
+          EPD AQHI files downloaded, aligned and correlated by age group, plus a 3-panel figure
+          that shows why season has to be controlled before any effect is claimed.
+        </p>
+        <span class="more">View repository →</span>
+      </a>
+      <a class="card" href="https://github.com/mc63609/cisc7204-assignment-02">
+        <p class="eyebrow">Assignment 02 · pair work</p>
+        <h3>From keeping house to retiring: U.S. employment states, 1972–2024</h3>
+        <p>
+          A composition study of 35 GSS waves. Keeping house falls from 26.8% to 8.8% while
+          retirement rises from 8.9% to 24.1%, and the two lines cross in 1993 — three
+          preliminary figures built from a four-column extract.
+        </p>
+        <span class="more">View repository →</span>
+      </a>
+    </div>
+  </section>
+
   <section class="next">
     <h2>What I would do next</h2>
     <p>
@@ -282,8 +312,29 @@ description: Data science portfolio of Chen Junyang — a Rio 2016 Olympic body-
   }
   .btn-ghost:hover { background: #f4f7fa; }
 
-  .next { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
-  footer {
+  .coursework { margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--line); }
+  .coursework > p { margin-bottom: 18px; color: #3b4652; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card {
+    display: block;
+    padding: 18px 20px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fbfcfd;
+    color: inherit !important;
+    border-bottom: 1px solid var(--line) !important;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover {
+    border-color: #c3d2e0 !important;
+    box-shadow: 0 6px 18px rgba(31, 41, 51, .07);
+    transform: translateY(-1px);
+  }
+  .card h3 { margin: 6px 0 8px; font-size: 17px; line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; }
+  .card p { font-size: 14.5px; line-height: 1.6; color: #3b4652; }
+  .card .more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--accent); }
+
+  .next { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }  footer {
     margin-top: 40px;
     padding-top: 22px;
     border-top: 1px solid var(--line);
