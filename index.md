@@ -138,7 +138,7 @@ description: Data science portfolio of Chen Junyang — a semester project on AI
     </div>
 
     <div class="actions">
-      <a class="btn" href="https://github.com/mc63609/CISC7204-Class-A-Team-04">View the team repository</a>
+      <a class="btn" href="https://github.com/mc63609/CISC7204-Class-A-Team-04">View the repository</a>
       <a class="btn btn-ghost" href="https://github.com/mc63609/CISC7204-Class-A-Team-04/tree/main/Occupational_Composition">My module: occupational composition</a>
     </div>
   </section>
