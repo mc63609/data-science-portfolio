@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Chen Junyang — Data Science Portfolio
-description: Data science portfolio of Chen Junyang — a Rio 2016 Olympic body-size analysis, its findings, and links to the reproducible repository.
+description: Data science portfolio of Chen Junyang — a semester project on AI exposure and employment arrangements in the United States, a Rio 2016 body-size analysis, and links to reproducible repositories.
 ---
 
 <div class="wrap">
@@ -18,7 +18,9 @@ description: Data science portfolio of Chen Junyang — a Rio 2016 Olympic body-
       <li>Python</li>
       <li>pandas · NumPy</li>
       <li>Matplotlib · seaborn</li>
+      <li>R (base graphics)</li>
       <li>Jupyter</li>
+      <li>IPUMS CPS</li>
       <li>Exploratory data analysis</li>
       <li>Data visualisation</li>
       <li>Git · GitHub Pages</li>
@@ -43,7 +45,108 @@ description: Data science portfolio of Chen Junyang — a Rio 2016 Olympic body-
   <section class="project">
     <div class="project-head">
       <div>
-        <p class="eyebrow">Project 01</p>
+        <p class="eyebrow">Project 01 · Semester project</p>
+        <h2>Quietly exposed: does AI exposure reshape how people work?</h2>
+        <p class="meta">CISC7204 Team 04 · 6 members · 2,466,226 person-months · IPUMS CPS, Jan 2022 – Sep 2026 · Python, pandas, R</p>
+      </div>
+      <span class="status status-done">Team project</span>
+    </div>
+
+    <div class="question">
+      <p class="label">Research question</p>
+      <p>
+        Do employment arrangements — holding more than one job, working part-time, wanting more
+        hours without getting them — differ across occupations that face different levels of
+        potential exposure to AI?
+      </p>
+    </div>
+
+    <figure>
+      <img src="images/team04_rates_by_exposure_group.png"
+           alt="Three-panel chart of weighted employment rates by occupational AI-exposure group" />
+      <figcaption>
+        Weighted rates by occupational AI-exposure group, with the high-minus-low gap for each
+        outcome. 56 monthly CPS extracts, 2,466,226 at-work adult person-months, WTFINL weights.
+      </figcaption>
+    </figure>
+
+    <p class="label">What the data shows</p>
+    <ul class="findings">
+      <li>
+        <strong>Exposure is associated with steadier work.</strong> Moving from the least to the
+        most exposed group, usual part-time falls <strong>6.01 percentage points</strong>
+        (18.58% → 12.57%) and involuntary part-time falls <strong>2.95 points</strong>
+        (4.73% → 1.78%), while multiple jobholding rises <strong>1.37 points</strong>
+        (4.26% → 5.63%).
+      </li>
+      <li>
+        <strong>The part-time gap is largely a service-sector gap.</strong> In my module I
+        decomposed the part-time rate into occupation families. Service jobs are
+        <strong>32.59%</strong> of employment in the least exposed group and contribute
+        <strong>10.54 of that group's 18.58 points</strong>; in the most exposed group service
+        employment is effectively zero.
+      </li>
+      <li>
+        <strong>It is composition, not only within-job hours.</strong> Service jobs also carry the
+        highest part-time rate inside the family (<strong>32.33%</strong>, against 6.45% in
+        management and business), and they account for <strong>56.7%</strong> of all weighted
+        part-time observations in the low-exposure group.
+      </li>
+    </ul>
+
+    <div class="figure-grid">
+      <figure>
+        <img src="images/team04_occupation_composition.png"
+             alt="Stacked bar chart of occupation-family shares by exposure group" />
+        <figcaption>
+          Occupation-family mix by exposure group. Service work dominates the low-exposure group;
+          management and STEM dominate the high-exposure group.
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="images/team04_service_contribution.png"
+             alt="Stacked bar chart of the service contribution to each group's part-time rate" />
+        <figcaption>
+          How much of each group's part-time rate comes from service jobs (teal) versus all other
+          families (navy).
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="role">
+      <p class="label">My contribution</p>
+      <p>
+        Occupational composition module: decomposing the part-time gap into employment shares and
+        within-family rates, the base-R figures, and the reconciliation checks that tie the
+        components back to the team's overall rates. Sample construction, overall rates, age,
+        education and robustness were my teammates' work.
+      </p>
+    </div>
+
+    <div class="takeaway">
+      <p class="label">Takeaway &amp; one limitation</p>
+      <p>
+        High-exposure occupations look more stable on all three measures, but the mechanism is
+        ordinary labour-market structure rather than something intrinsic to AI: exposed
+        occupations are disproportionately managerial, professional and STEM, and those jobs were
+        already full-time before anyone worried about automation. The limitation that matters most
+        is that these are weighted descriptive comparisons, not causal estimates — and because
+        service employment is absent from the high-exposure group, that group's within-service
+        part-time rate is undefined, so the decomposition stops exactly where the interesting
+        question starts.
+      </p>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="https://github.com/DM042/CISC7204-Class-A-Team-04">View the team repository</a>
+      <a class="btn btn-ghost" href="https://github.com/DM042/CISC7204-Class-A-Team-04/tree/main/Occupational_Composition">My module: occupational composition</a>
+    </div>
+  </section>
+
+  <section class="project">
+    <div class="project-head">
+      <div>
+        <p class="eyebrow">Project 02</p>
         <h2>Does body size predict Olympic success?</h2>
         <p class="meta">Rio 2016 · 11,538 athletes · 28 sports · Python, pandas, Matplotlib</p>
       </div>
@@ -157,10 +260,17 @@ description: Data science portfolio of Chen Junyang — a Rio 2016 Olympic body-
   <section class="next">
     <h2>What I would do next</h2>
     <p>
-      The current analysis stops at sport level. The next iteration would use event-level data
-      (100 m vs. shot put), fit a logistic regression of medalling on height, weight, age and
-      sport fixed effects, and re-run everything on individual sports only as a robustness
-      check on the team-sport inflation.
+      On the semester project, the decomposition stops where service employment disappears from
+      the high-exposure group. The next step is to keep exposure continuous instead of cutting it
+      into thirds, so the relationship can be estimated across its whole range rather than
+      compared at two ends — and to add a design-based variance estimate, since the extract
+      carries no stratum or PSU variables and the current intervals are approximations.
+    </p>
+    <p>
+      On the Olympic project, the analysis still stops at sport level. The next iteration would
+      use event-level data (100 m vs. shot put), fit a logistic regression of medalling on height,
+      weight, age and sport fixed effects, and re-run everything on individual sports only as a
+      robustness check on the team-sport inflation.
     </p>
   </section>
 
@@ -292,6 +402,14 @@ description: Data science portfolio of Chen Junyang — a Rio 2016 Olympic body-
     background: #f7f8fa;
     border-radius: 10px;
   }
+  .role {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--accent);
+    background: #f4f7fa;
+    border-radius: 0 8px 8px 0;
+  }
+  .role p:last-child { color: #3b4652; font-size: 16px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
   .btn {
     display: inline-block;
